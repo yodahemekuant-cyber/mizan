@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mizan — Ethiopia Trade Atlas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{--bg:#1C1310;--bg1:#271B15;--bg2:#36261D;--ln:rgba(243,235,223,0.13);--ink:#F3EBDF;--dim:#C9B8A4;--fnt:#8E7B68;--go:#D6A84F;--ru:#C1583E;--te:#5C8573;--fd:'Fraunces',serif;--fb:'Inter',sans-serif;--fm:'IBM Plex Mono',monospace;}
+*{box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);-webkit-font-smoothing:antialiased;}
+a{color:inherit;}.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(28,19,16,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);}
+.nav-i{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;}
+.brand-n{font-family:var(--fd);font-weight:700;font-size:20px;}
+.brand-t{font-family:var(--fm);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--fnt);margin-top:3px;}
+.nav-links{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;}
+.nav-links a{font-family:var(--fm);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-decoration:none;white-space:nowrap;padding:5px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;}
+.nav-links a:hover{color:var(--go);border-color:var(--go);}
+
+.hero{padding:78px 0 50px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:60%;background:radial-gradient(ellipse at top,rgba(214,168,79,.1),transparent 70%);pointer-events:none;}
+.hero-i{position:relative;z-index:1;}
+.tag{display:inline-flex;align-items:center;font-family:var(--fm);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--go);border:1px solid rgba(214,168,79,.4);padding:5px 10px;}
+.h1{font-family:var(--fd);font-weight:700;font-size:clamp(30px,5.5vw,60px);line-height:1.08;margin:20px 0 16px;max-width:15ch;}
+.h1 em{font-style:italic;color:var(--go);font-weight:600;}
+.hsub{font-size:clamp(15px,1.8vw,18px);line-height:1.65;color:var(--dim);max-width:60ch;margin:0 0 34px;}
+.ribbon{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);margin-bottom:12px;}
+.st{background:var(--bg);padding:16px;}
+.stv{font-family:var(--fd);font-weight:700;font-size:clamp(18px,2.4vw,28px);transition:all .4s;}
+.stv.go{color:var(--go);}.stv.ru{color:var(--ru);}
+.stl{font-family:var(--fm);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--fnt);margin-top:5px;}
+.cav{font-family:var(--fm);font-size:11px;line-height:1.6;color:var(--fnt);}
+.cor-m{margin-top:32px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--fm);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);}
+.cor-m a{text-decoration:none;border-bottom:1px dashed var(--fnt);padding-bottom:1px;transition:color .2s,border-color .2s;}
+.cor-m a:hover{color:var(--go);border-color:var(--go);}
+.sep{color:var(--go);}
+
+.yr-bar{position:relative;z-index:1;display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap;align-items:center;}
+.yr-lbl{font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--fnt);margin-right:4px;}
+.yr-btn{font-family:var(--fm);font-size:11px;letter-spacing:.06em;padding:6px 11px;border:1px solid var(--ln);background:transparent;color:var(--dim);cursor:pointer;transition:all .2s;}
+.yr-btn:hover{border-color:var(--go);color:var(--go);}
+.yr-btn.act{background:var(--go);color:var(--bg);border-color:var(--go);font-weight:600;}
+.yr-btn.star::after{content:"*";margin-left:2px;font-size:9px;}
+
+.sec{padding:88px 0;border-top:1px solid var(--ln);position:relative;overflow:hidden;}
+.sec-idx{position:absolute;top:-18px;right:24px;font-family:var(--fd);font-weight:700;font-size:clamp(80px,13vw,150px);color:var(--ink);opacity:.033;line-height:1;z-index:0;user-select:none;}
+.sec-hd{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;max-width:640px;margin-bottom:34px;}
+.ey{font-family:var(--fm);font-size:11px;letter-spacing:.12em;text-transform:uppercase;}
+.sec-exp .ey{color:var(--go);}
+.sec-imp .ey{color:var(--ru);}
+.sec-bal .ey{color:var(--dim);}
+.sec-par .ey{color:var(--te);}
+.sec-cor .ey{color:var(--go);}
+.sec-t{font-family:var(--fd);font-weight:700;font-size:clamp(24px,3.5vw,38px);}
+.sec-sub{font-size:16px;line-height:1.7;color:var(--dim);}
+
+.bl{--ac:var(--go);position:relative;z-index:1;display:flex;flex-direction:column;border-top:1px solid var(--ln);}
+.bl-ru{--ac:var(--ru);}
+.bl-te{--ac:var(--te);}
+.br{border-bottom:1px solid var(--ln);cursor:pointer;transition:background .15s;}
+.br:hover{background:rgba(243,235,223,.025);}
+.br.open{background:var(--bg1);}
+.br-h{display:flex;gap:16px;padding:15px 0;}
+.br-rk{font-family:var(--fm);font-size:12px;color:var(--fnt);padding-top:4px;width:20px;flex-shrink:0;}
+.br-m{flex:1;min-width:0;}
+.br-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;}
+.br-nm{font-weight:600;font-size:16px;}
+.br-vl{font-family:var(--fm);font-size:15px;white-space:nowrap;transition:all .4s;}
+.br-tr{height:8px;background:var(--bg2);}
+.br-fl{height:100%;width:0%;min-width:3px;background:var(--ac);transition:width .9s cubic-bezier(.16,1,.3,1);}
+.br-bt{display:flex;justify-content:space-between;gap:12px;margin-top:7px;}
+.br-s{font-size:13px;color:var(--fnt);}
+.br-sh{font-family:var(--fm);font-size:11px;color:var(--fnt);white-space:nowrap;}
+.br-ch{font-family:var(--fm);font-size:11px;color:var(--fnt);padding-top:4px;transition:transform .25s;user-select:none;}
+.br.open .br-ch{transform:rotate(180deg);}
+
+.dd{display:none;padding:16px 18px 20px;border-top:1px solid var(--ln);}
+.br.open .dd{display:block;}
+.dd-grid{display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:start;}
+.dd-sp{background:var(--bg2);padding:12px;}
+.dd-spt{font-family:var(--fm);font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--fnt);margin-bottom:8px;}
+.dd-fs{display:flex;flex-direction:column;gap:10px;}
+.dd-f{font-size:13px;line-height:1.6;color:var(--dim);padding-left:14px;border-left:2px solid var(--ac);}
+.dd-tgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.dd-tg{font-family:var(--fm);font-size:10px;padding:3px 8px;background:var(--bg2);color:var(--dim);border:1px solid var(--ln);}
+.dd-tl{font-family:var(--fm);font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--fnt);margin-bottom:4px;margin-top:10px;}
+@media(max-width:680px){.dd-grid{grid-template-columns:1fr;}.dd-sp{display:none;}}
+
+.fn{position:relative;z-index:1;margin-top:14px;font-size:13px;color:var(--fnt);max-width:70ch;}
+
+.bal-w{position:relative;z-index:1;}
+.bal-lg{display:flex;gap:24px;margin:12px 0 26px;font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);}
+.bal-dot{width:9px;height:9px;display:inline-block;margin-right:7px;}
+.ldg{width:100%;border-collapse:collapse;font-family:var(--fm);font-size:13px;margin-top:4px;}
+.ldg th,.ldg td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--ln);}
+.ldg th:first-child,.ldg td:first-child{text-align:left;}
+.ldg th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--fnt);font-weight:500;}
+.ldg td{color:var(--ink);}
+.ldg td:first-child{color:var(--dim);}
+.ldg td.gap{color:var(--ru);}
+.ldg tr.arow td{background:var(--bg1);}
+.ldg tr.arow td.gap{color:var(--ru);}
+.bcall{margin-top:22px;padding:16px 18px;border-left:2px solid var(--go);background:var(--bg1);font-size:14px;line-height:1.65;color:var(--dim);max-width:64ch;}
+
+.pg{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+.pct{font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--fnt);padding-bottom:12px;border-bottom:1px solid var(--ln);margin-bottom:2px;}
+@media(max-width:760px){.pg{grid-template-columns:1fr;gap:6px;}}
+
+.cor-w{position:relative;z-index:1;overflow-x:auto;padding-bottom:6px;}
+.cor-svg{width:100%;min-width:620px;height:auto;}
+.rl{fill:none;stroke:var(--fnt);stroke-width:2;stroke-dasharray:6 7;}
+@media(prefers-reduced-motion:no-preference){.rl{animation:df 16s linear infinite;}}
+@keyframes df{to{stroke-dashoffset:-260;}}
+.sc{fill:var(--bg1);stroke:var(--go);stroke-width:2;}
+.fcs{display:position:relative;z-index:1;flex-wrap:wrap;gap:12px;margin-top:34px;display:flex;}
+.fc{border:1px solid var(--ln);padding:16px 18px;flex:1;min-width:210px;}
+.fcv{font-family:var(--fd);font-weight:700;font-size:22px;color:var(--go);}
+.fcl{font-size:13px;color:var(--dim);margin-top:5px;line-height:1.45;}
+
+.ai-fab{position:fixed;bottom:26px;right:26px;z-index:200;background:var(--go);color:var(--bg);border:none;cursor:pointer;font-family:var(--fm);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:12px 16px;display:flex;align-items:center;gap:8px;transition:transform .2s;box-shadow:0 4px 24px rgba(0,0,0,.5);}
+.ai-fab:hover{transform:translateY(-2px);}
+.ai-fab svg{width:15px;height:15px;fill:currentColor;flex-shrink:0;}
+.ai-panel{position:fixed;bottom:0;right:0;z-index:300;width:min(410px,100vw);height:min(590px,100vh);background:var(--bg1);border:1px solid var(--ln);border-bottom:none;border-right:none;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);}
+.ai-panel.open{transform:translateY(0);}
+.ai-ph{padding:14px 16px;border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.ai-pt{font-family:var(--fd);font-weight:700;font-size:16px;}
+.ai-ps{font-family:var(--fm);font-size:10px;color:var(--fnt);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+.ai-cl{background:none;border:1px solid var(--ln);color:var(--dim);cursor:pointer;padding:4px 10px;font-family:var(--fm);font-size:11px;}
+.ai-cl:hover{color:var(--ink);border-color:var(--dim);}
+.ai-msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;}
+.ai-msg{max-width:88%;font-size:13px;line-height:1.6;padding:9px 13px;}
+.ai-msg.user{background:var(--bg2);align-self:flex-end;color:var(--ink);}
+.ai-msg.ai{background:rgba(214,168,79,.1);border:1px solid rgba(214,168,79,.2);align-self:flex-start;color:var(--dim);}
+.ai-msg.sys{background:transparent;border:1px solid var(--ln);align-self:center;color:var(--fnt);font-family:var(--fm);font-size:11px;text-align:center;max-width:100%;}
+.ai-msg.typing{align-self:flex-start;color:var(--fnt);font-family:var(--fm);font-size:12px;padding:9px 13px;}
+.ai-ir{padding:12px 16px;border-top:1px solid var(--ln);display:flex;gap:8px;flex-shrink:0;}
+.ai-in{flex:1;background:var(--bg2);border:1px solid var(--ln);color:var(--ink);font-family:var(--fb);font-size:14px;padding:9px 12px;outline:none;resize:none;max-height:100px;}
+.ai-in::placeholder{color:var(--fnt);}
+.ai-in:focus{border-color:rgba(214,168,79,.5);}
+.ai-sb{background:var(--go);color:var(--bg);border:none;cursor:pointer;padding:9px 14px;font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;flex-shrink:0;transition:opacity .2s;}
+.ai-sb:hover{opacity:.85;}
+.ai-sb:disabled{opacity:.4;cursor:not-allowed;}
+.ai-ks{padding:18px 16px;display:flex;flex-direction:column;gap:12px;flex:1;}
+.ai-kl{font-size:13px;line-height:1.6;color:var(--dim);}
+.ai-kl strong{color:var(--ink);}
+.ai-ki{background:var(--bg2);border:1px solid var(--ln);color:var(--ink);font-family:var(--fm);font-size:12px;padding:9px 11px;outline:none;width:100%;}
+.ai-ki:focus{border-color:rgba(214,168,79,.5);}
+.ai-kb{background:var(--go);color:var(--bg);border:none;cursor:pointer;padding:10px;font-family:var(--fm);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.ai-kn{font-family:var(--fm);font-size:10px;color:var(--fnt);line-height:1.6;}
+
+.footer{border-top:1px solid var(--ln);padding:46px 0 80px;}
+.footer-i{display:flex;flex-direction:column;gap:13px;}
+.footer-b{font-family:var(--fd);font-weight:700;font-size:18px;}
+.footer-n{font-size:13px;line-height:1.75;color:var(--fnt);max-width:82ch;}
+.footer-m{font-family:var(--fm);font-size:11px;color:var(--fnt);}
+
+@media(prefers-reduced-motion:no-preference){.rev{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}.rev.vis{opacity:1;transform:none;}}
+@media(max-width:760px){.wrap{padding:0 16px;}.ribbon{grid-template-columns:repeat(2,1fr);}.sec{padding:54px 0;}.fcs{flex-direction:column;}.ai-fab{bottom:18px;right:18px;}}
+
+/* TAX CALCULATOR */
+.sec-tax .ey{color:var(--te);}
+.calc-layout{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.calc-field{margin-bottom:20px;}
+.calc-lbl{font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--fnt);margin-bottom:8px;display:block;}
+.calc-sel{width:100%;background:var(--bg2);border:1px solid var(--ln);color:var(--ink);font-family:var(--fb);font-size:15px;padding:10px 12px;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238E7B68' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
+.calc-sel:focus{border-color:rgba(214,168,79,.5);}
+.calc-sel option{background:var(--bg2);}
+.calc-inp-row{display:flex;}
+.calc-inp{flex:1;background:var(--bg2);border:1px solid var(--ln);color:var(--ink);font-family:var(--fm);font-size:18px;padding:10px 12px;outline:none;min-width:0;}
+.calc-inp:focus{border-color:rgba(214,168,79,.5);}
+.calc-inp::-webkit-outer-spin-button,.calc-inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.calc-curr{background:var(--bg1);border:1px solid var(--ln);border-left:none;color:var(--fnt);font-family:var(--fm);font-size:12px;padding:10px 14px;white-space:nowrap;display:flex;align-items:center;flex-shrink:0;}
+.calc-hint{font-family:var(--fm);font-size:11px;color:var(--fnt);margin-top:6px;line-height:1.55;}
+.calc-cat-note{font-size:13px;color:var(--dim);margin-top:8px;min-height:38px;line-height:1.55;}
+.calc-res{background:var(--bg1);border:1px solid var(--ln);}
+.calc-res-hd{padding:13px 18px;border-bottom:1px solid var(--ln);font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--fnt);}
+.cr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 18px;border-bottom:1px solid var(--ln);}
+.cr:last-child{border-bottom:none;}
+.cr.total{background:var(--bg2);padding:14px 18px;}
+.cr.total .crl{font-weight:600;color:var(--ink);font-size:15px;}
+.cr.total .crv{font-family:var(--fm);font-size:18px;color:var(--go);font-weight:600;}
+.crl{font-size:14px;color:var(--dim);}
+.crs{font-family:var(--fm);font-size:10px;color:var(--fnt);margin-top:2px;}
+.crv{font-family:var(--fm);font-size:14px;white-space:nowrap;}
+.crv.ex{color:var(--te);}
+.crv.neg{color:var(--ru);}
+.cr-r{text-align:right;}
+.calc-bar-wrap{padding:14px 18px;border-top:1px solid var(--ln);}
+.calc-bar{height:12px;display:flex;width:100%;overflow:hidden;}
+.calc-bar-seg{height:100%;transition:width .65s cubic-bezier(.16,1,.3,1);}
+.calc-bar-leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;}
+.calc-bar-li{display:flex;align-items:center;gap:6px;font-family:var(--fm);font-size:10px;color:var(--dim);}
+.calc-bar-dot{width:8px;height:8px;flex-shrink:0;}
+.calc-disc{position:relative;z-index:1;margin-top:26px;padding:13px 16px;border:1px solid var(--ln);font-family:var(--fm);font-size:11px;line-height:1.65;color:var(--fnt);}
+.calc-disc strong{color:var(--dim);}
+@media(max-width:760px){.calc-layout{grid-template-columns:1fr;}}
+
+/* OFFER / CTA SECTION */
+.sec-offer{background:var(--bg1);}
+.sec-offer .ey{color:var(--go);}
+.offer-card{position:relative;z-index:1;border:1px solid rgba(214,168,79,.35);background:var(--bg);display:grid;grid-template-columns:1.1fr 1fr;}
+.offer-l{padding:34px;border-right:1px solid var(--ln);}
+.offer-r{padding:34px;display:flex;flex-direction:column;gap:18px;}
+.offer-price{font-family:var(--fd);font-weight:700;font-size:44px;color:var(--go);}
+.offer-price span{font-family:var(--fm);font-size:13px;color:var(--fnt);font-weight:400;margin-left:8px;}
+.offer-list{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:10px;}
+.offer-list li{font-size:14px;line-height:1.6;color:var(--dim);padding-left:20px;position:relative;}
+.offer-list li::before{content:"—";position:absolute;left:0;color:var(--go);}
+.pay-block{border:1px solid var(--ln);background:var(--bg2);padding:16px 18px;}
+.pay-block-t{font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--fnt);margin-bottom:10px;}
+.pay-row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--ln);font-size:14px;}
+.pay-row:last-child{border-bottom:none;}
+.pay-row b{color:var(--ink);font-weight:600;}
+.pay-row span{font-family:var(--fm);color:var(--go);}
+.offer-cta{background:var(--go);color:var(--bg);border:none;cursor:pointer;padding:13px 20px;font-family:var(--fm);font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;text-align:center;transition:opacity .2s;}
+.offer-cta:hover{opacity:.85;}
+.offer-note{font-family:var(--fm);font-size:11px;color:var(--fnt);line-height:1.6;}
+@media(max-width:760px){.offer-card{grid-template-columns:1fr;}.offer-l{border-right:none;border-bottom:1px solid var(--ln);}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-i">
+    <a href="#" class="brand"><span class="brand-n">Mizan</span><span class="brand-t">Ethiopia Trade Atlas</span></a>
+    <nav class="nav-links">
+      <a href="#exports">Exports</a><a href="#imports">Imports</a><a href="#balance">Balance</a><a href="#partners">Partners</a><a href="#corridor">Corridor</a><a href="#tax-calc">Tax Calc</a><a href="#offer">Get My Report</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-i">
+    <span class="tag">Ethiopia · Trade Atlas</span>
+    <h1 class="h1">Every export leaves through <em>one door.</em></h1>
+    <p class="hsub">Ethiopia hasn't had a coastline since 1993. Almost everything the country sells abroad — and almost everything it buys — moves through a single corridor to the Port of Djibouti. Switch fiscal years to compare. Click any commodity row to drill down.</p>
+    <div class="ribbon">
+      <div class="st"><div class="stv go" id="h-exp">$7.9B</div><div class="stl" id="h-exp-l">Exports, FY24/25</div></div>
+      <div class="st"><div class="stv ru" id="h-imp">$19.0B</div><div class="stl" id="h-imp-l">Imports, FY24/25</div></div>
+      <div class="st"><div class="stv" id="h-gap">$11.1B</div><div class="stl">Trade gap</div></div>
+      <div class="st"><div class="stv go" id="h-gr">+108%</div><div class="stl">Export growth, YoY</div></div>
+    </div>
+    <p class="cav">Figures are compiled, rounded estimates from Ministry of Trade, NBE, UN Comtrade, and trade-press reporting. Use the year selectors below to compare fiscal years.</p>
+    <div class="cor-m">
+      <a href="#corridor">Addis Ababa</a><span class="sep">→</span><a href="#corridor">Modjo</a><span class="sep">→</span><a href="#corridor">Dewele</a><span class="sep">→</span><a href="#corridor">Djibouti</a><span class="sep">→</span><a href="#corridor">World markets</a>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="sec sec-exp rev" id="exports">
+  <div class="sec-idx">01</div>
+  <div class="wrap">
+    <div class="sec-hd">
+      <span class="ey">01 — Exports</span>
+      <h2 class="sec-t">What leaves the country</h2>
+      <p class="sec-sub">Gold overtook coffee as Ethiopia's #1 export for the first time in FY2024/25, as record international prices drove a historic doubling of total export revenue. Click any row to explore that commodity's trend and context.</p>
+    </div>
+    <div class="yr-bar" id="exp-yrs"></div>
+    <div class="bl" id="exp-list"></div>
+    <p class="fn">The remaining share covers khat, live animals, leather goods, vegetables, and small manufactured exports.</p>
+  </div>
+</section>
+
+<section class="sec sec-imp rev" id="imports">
+  <div class="sec-idx">02</div>
+  <div class="wrap">
+    <div class="sec-hd">
+      <span class="ey">02 — Imports</span>
+      <h2 class="sec-t">What comes in</h2>
+      <p class="sec-sub">Machinery and fuel account for roughly two in every five import dollars, and almost none of it is optional for an economy in active infrastructure build-out. Click any row for context.</p>
+    </div>
+    <div class="yr-bar" id="imp-yrs"></div>
+    <div class="bl bl-ru" id="imp-list"></div>
+    <p class="fn">The remaining share spans base metals, chemicals, electronics, consumer goods, and everything else Ethiopia buys abroad.</p>
+  </div>
+</section>
+
+<section class="sec sec-bal rev" id="balance">
+  <div class="sec-idx">03</div>
+  <div class="wrap">
+    <div class="sec-hd">
+      <span class="ey">03 — Balance</span>
+      <h2 class="sec-t">The gap, five years on</h2>
+      <p class="sec-sub">For years, the deficit only widened. FY2024/25 is the first year it closed — not because imports fell, but because exports finally grew faster than them.</p>
+    </div>
+    <div class="bal-w">
+      <svg style="width:100%;height:auto;" viewBox="0 0 700 290" xmlns="http://www.w3.org/2000/svg">
+        <line x1="36" y1="140" x2="680" y2="140" stroke="rgba(243,235,223,0.09)"/>
+        <text x="12" y="143" fill="#8E7B68" font-family="IBM Plex Mono,monospace" font-size="9">$10B</text>
+        <line x1="36" y1="32" x2="680" y2="32" stroke="rgba(243,235,223,0.09)"/>
+        <text x="12" y="35" fill="#8E7B68" font-family="IBM Plex Mono,monospace" font-size="9">$20B</text>
+        <line x1="36" y1="248" x2="680" y2="248" stroke="rgba(243,235,223,0.18)" stroke-width="1"/>
+        <path fill="#C1583E" fill-opacity=".11" d="M36,248 L36,98 L197,89 L358,80 L519,70 L680,46 L680,248 Z"/>
+        <polyline fill="none" stroke="#C1583E" stroke-width="2" points="36,98 197,89 358,80 519,70 680,46"/>
+        <polyline fill="none" stroke="#D6A84F" stroke-width="3" points="36,220 197,217 358,215 519,212 680,166"/>
+        <circle cx="36" cy="220" r="4" fill="#1C1310" stroke="#D6A84F" stroke-width="2"/>
+        <circle cx="197" cy="217" r="4" fill="#1C1310" stroke="#D6A84F" stroke-width="2"/>
+        <circle cx="358" cy="215" r="4" fill="#1C1310" stroke="#D6A84F" stroke-width="2"/>
+        <circle cx="519" cy="212" r="4" fill="#1C1310" stroke="#D6A84F" stroke-width="2"/>
+        <circle cx="680" cy="166" r="6" fill="#1C1310" stroke="#D6A84F" stroke-width="3"/>
+        <circle cx="36" cy="98" r="4" fill="#1C1310" stroke="#C1583E" stroke-width="2"/>
+        <circle cx="197" cy="89" r="4" fill="#1C1310" stroke="#C1583E" stroke-width="2"/>
+        <circle cx="358" cy="80" r="4" fill="#1C1310" stroke="#C1583E" stroke-width="2"/>
+        <circle cx="519" cy="70" r="4" fill="#1C1310" stroke="#C1583E" stroke-width="2"/>
+        <circle cx="680" cy="46" r="4" fill="#1C1310" stroke="#C1583E" stroke-width="2"/>
+        <text x="36" y="268" text-anchor="middle" fill="#C9B8A4" font-family="IBM Plex Mono,monospace" font-size="10">FY20/21</text>
+        <text x="197" y="268" text-anchor="middle" fill="#C9B8A4" font-family="IBM Plex Mono,monospace" font-size="10">FY21/22</text>
+        <text x="358" y="268" text-anchor="middle" fill="#C9B8A4" font-family="IBM Plex Mono,monospace" font-size="10">FY22/23</text>
+        <text x="519" y="268" text-anchor="middle" fill="#C9B8A4" font-family="IBM Plex Mono,monospace" font-size="10">FY23/24</text>
+        <text x="680" y="268" text-anchor="middle" fill="#D6A84F" font-family="IBM Plex Mono,monospace" font-size="10">FY24/25 *</text>
+      </svg>
+      <div class="bal-lg">
+        <span><span class="bal-dot" style="background:#D6A84F"></span>Exports</span>
+        <span><span class="bal-dot" style="background:#C1583E"></span>Imports</span>
+      </div>
+      <table class="ldg"><thead><tr><th>Fiscal year</th><th>Exports</th><th>Imports</th><th>Gap</th></tr></thead><tbody id="ldg-body"></tbody></table>
+      <p class="bcall">Even in a record year, Ethiopia still imports almost two and a half times what it exports. The deficit narrowed for the first time in FY24/25 — driven entirely by gold and coffee, not structural change.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-par rev" id="partners">
+  <div class="sec-idx">04</div>
+  <div class="wrap">
+    <div class="sec-hd">
+      <span class="ey">04 — Partners</span>
+      <h2 class="sec-t">Where it goes, where it comes from</h2>
+      <p class="sec-sub">Switzerland is officially Ethiopia's largest export destination — because it's a gold refining hub, not an end market. The import side is more conventional: anchored by China and the Gulf.</p>
+    </div>
+    <div class="pg">
+      <div>
+        <div class="pct">Export destinations</div>
+        <div class="bl" id="par-exp"></div>
+      </div>
+      <div>
+        <div class="pct">Import origins</div>
+        <div class="bl bl-te" id="par-imp"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-cor rev" id="corridor">
+  <div class="sec-idx">05</div>
+  <div class="wrap">
+    <div class="sec-hd">
+      <span class="ey">05 — The corridor</span>
+      <h2 class="sec-t">One door in, one door out</h2>
+      <p class="sec-sub">Ethiopia has had no coastline since Eritrea's independence in 1993. Virtually everything the country trades travels this single corridor 900km to the sea.</p>
+    </div>
+    <div class="cor-w">
+      <svg class="cor-svg" viewBox="0 0 960 148" xmlns="http://www.w3.org/2000/svg">
+        <path class="rl" d="M60,58 L920,58"/>
+        <polygon fill="#8E7B68" points="920,58 902,50 902,66"/>
+        <g><circle class="sc" cx="60" cy="58" r="22"/><text font-family="IBM Plex Mono,monospace" font-size="12" font-weight="600" fill="#D6A84F" text-anchor="middle" x="60" y="63">ADD</text><text font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#F3EBDF" text-anchor="middle" x="60" y="96">Addis Ababa</text><text font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#8E7B68" text-anchor="middle" x="60" y="112">Exports consolidate here</text></g>
+        <g><circle class="sc" cx="275" cy="58" r="22"/><text font-family="IBM Plex Mono,monospace" font-size="12" font-weight="600" fill="#D6A84F" text-anchor="middle" x="275" y="63">MJO</text><text font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#F3EBDF" text-anchor="middle" x="275" y="96">Modjo Dry Port</text><text font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#8E7B68" text-anchor="middle" x="275" y="112">78% of imports pass through</text></g>
+        <g><circle class="sc" cx="490" cy="58" r="22"/><text font-family="IBM Plex Mono,monospace" font-size="12" font-weight="600" fill="#D6A84F" text-anchor="middle" x="490" y="63">DEW</text><text font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#F3EBDF" text-anchor="middle" x="490" y="96">Dewele / Galafi</text><text font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#8E7B68" text-anchor="middle" x="490" y="112">Ethiopia–Djibouti border</text></g>
+        <g><circle class="sc" cx="705" cy="58" r="22"/><text font-family="IBM Plex Mono,monospace" font-size="12" font-weight="600" fill="#D6A84F" text-anchor="middle" x="705" y="63">DJI</text><text font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#F3EBDF" text-anchor="middle" x="705" y="96">Port of Djibouti</text><text font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#8E7B68" text-anchor="middle" x="705" y="112">95%+ of all foreign trade</text></g>
+        <g><circle class="sc" cx="880" cy="58" r="22"/><text font-family="IBM Plex Mono,monospace" font-size="12" font-weight="600" fill="#D6A84F" text-anchor="middle" x="880" y="63">INTL</text><text font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#F3EBDF" text-anchor="middle" x="880" y="96">World markets</text><text font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#8E7B68" text-anchor="middle" x="880" y="112">Onward by sea</text></g>
+      </svg>
+    </div>
+    <div class="fcs">
+      <div class="fc"><div class="fcv">~95%</div><div class="fcl">of Ethiopia's foreign trade transits the Port of Djibouti — a single choke point for a nation of 120+ million people.</div></div>
+      <div class="fc"><div class="fcv">752 km</div><div class="fcl">Addis Ababa–Djibouti electrified railway, opened 2018, built at a cost of roughly $4 billion.</div></div>
+      <div class="fc"><div class="fcv">~78%</div><div class="fcl">of national imports pass through Modjo Dry Port, just 73 km southeast of Addis Ababa, before continuing inland.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-tax rev" id="tax-calc">
+  <div class="sec-idx">06</div>
+  <div class="wrap">
+    <div class="sec-hd">
+      <span class="ey">06 — Import Tax Calculator</span>
+      <h2 class="sec-t">Estimate your import duties</h2>
+      <p class="sec-sub">Ethiopia applies a layered tax structure to all imports: customs duty is applied to the CIF value first, then excise tax on top of that, then VAT on the cumulative total, then surtax and withholding tax separately on CIF. The total can be significant — enter a value below to see the breakdown.</p>
+    </div>
+    <div class="calc-layout">
+      <div>
+        <div class="calc-field">
+          <label class="calc-lbl" for="cat-sel">Product category</label>
+          <select class="calc-sel" id="cat-sel" onchange="calcTax()">
+            <option value="">— Select a category —</option>
+            <optgroup label="Capital goods (low tax)">
+              <option value="machinery">Machinery &amp; industrial equipment</option>
+              <option value="commercial_veh">Commercial vehicles &amp; trucks</option>
+              <option value="fertiliser">Fertiliser &amp; agricultural inputs</option>
+              <option value="pharma">Pharmaceuticals &amp; medicines</option>
+            </optgroup>
+            <optgroup label="Intermediate goods">
+              <option value="electronics">Electronics &amp; computers</option>
+              <option value="steel">Steel &amp; iron products</option>
+              <option value="plastics">Plastics &amp; plastic products</option>
+              <option value="raw_materials">Raw materials (general)</option>
+            </optgroup>
+            <optgroup label="Consumer goods">
+              <option value="fuel">Petroleum &amp; fuel</option>
+              <option value="cereals">Cereals &amp; basic foodstuffs</option>
+              <option value="textiles">Clothing &amp; textiles</option>
+              <option value="passenger_car">Passenger vehicles (private)</option>
+              <option value="cosmetics">Perfumes &amp; cosmetics</option>
+            </optgroup>
+            <optgroup label="High excise (sin goods)">
+              <option value="alcohol">Alcoholic beverages</option>
+              <option value="tobacco">Tobacco products</option>
+            </optgroup>
+          </select>
+          <p class="calc-cat-note" id="cat-note">Select a category to see applicable rates and notes.</p>
+        </div>
+        <div class="calc-field">
+          <label class="calc-lbl" for="cif-inp">CIF value (Cost + Insurance + Freight)</label>
+          <div class="calc-inp-row">
+            <input class="calc-inp" type="number" id="cif-inp" placeholder="0" min="0" step="100" oninput="calcTax()"/>
+            <div class="calc-curr">USD</div>
+          </div>
+          <p class="calc-hint">Enter the total declared CIF value. All Ethiopian import taxes are calculated on CIF, not FOB.</p>
+        </div>
+        <div class="calc-field">
+          <label class="calc-lbl" for="rate-inp">USD / ETB exchange rate</label>
+          <div class="calc-inp-row">
+            <input class="calc-inp" type="number" id="rate-inp" value="115" min="1" oninput="calcTax()"/>
+            <div class="calc-curr">ETB / $1</div>
+          </div>
+          <p class="calc-hint">NBE indicative rate (July 2026). The actual rate at the date of import applies at customs.</p>
+        </div>
+      </div>
+      <div>
+        <div class="calc-res" id="calc-res">
+          <div class="calc-res-hd">Tax breakdown — Ethiopian import duty structure</div>
+          <div id="calc-rows"><div style="padding:22px 18px;font-family:var(--fm);font-size:12px;color:var(--fnt);">Select a category and enter a CIF value to see the full tax breakdown.</div></div>
+          <div class="calc-bar-wrap" id="calc-bar-wrap" style="display:none">
+            <div class="calc-bar" id="calc-bar"></div>
+            <div class="calc-bar-leg" id="calc-bar-leg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-disc"><strong>Disclaimer:</strong> These are indicative estimates based on published rate schedules from Ethiopia's Customs Commission and Ministry of Finance. Actual duties depend on the precise HS tariff code, the customs valuation determined at port of entry, any applicable exemptions (investment incentives, duty-free zones, inter-governmental waivers), and the exchange rate on the day of clearance. Always verify with a licensed Ethiopian customs clearing agent or the Ethiopian Revenue and Customs Commission (ERCA) before making import decisions.</p>
+  </div>
+</section>
+
+<section class="sec sec-offer rev" id="offer">
+  <div class="wrap">
+    <div class="sec-hd">
+      <span class="ey">Get your shipment checked</span>
+      <h2 class="sec-t">Want the exact numbers for your shipment?</h2>
+      <p class="sec-sub">The calculator above gives you the general rate structure. If you want it verified against your actual HS code, product, and current NBE exchange rate — with a written breakdown you can hand to your clearing agent — I'll do it personally.</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-l">
+        <div class="offer-price">800 birr <span>/ per shipment</span></div>
+        <ul class="offer-list">
+          <li>HS code identification for your specific product</li>
+          <li>Full duty, excise, VAT, surtax &amp; WHT breakdown</li>
+          <li>Total landed cost estimate in USD and ETB</li>
+          <li>Delivered as a written report within 24 hours</li>
+          <li>Direct follow-up if you have questions</li>
+        </ul>
+      </div>
+      <div class="offer-r">
+        <div class="pay-block">
+          <div class="pay-block-t">Step 1 — Send payment</div>
+          <div class="pay-row"><b>Telebirr</b><span>0900-000-000</span></div>
+          <div class="pay-row"><b>CBE Account</b><span>1000xxxxxxxxx</span></div>
+        </div>
+        <div class="pay-block">
+          <div class="pay-block-t">Step 2 — Send your shipment details</div>
+          <div class="pay-row"><b>Telegram / WhatsApp</b><span>@your_handle</span></div>
+          <div class="pay-row"><b>Email</b><span>you@mizan.et</span></div>
+        </div>
+        <a class="offer-cta" href="https://t.me/your_handle" target="_blank" rel="noopener">Send Payment &amp; Message Me →</a>
+        <p class="offer-note">Replace the Telebirr number, CBE account, and contact handle above with your real details before sharing this page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-i">
+    <div class="footer-b">Mizan — <span style="font-weight:500;color:var(--dim)">Amharic for "balance" — also a coffee-growing town in southwest Ethiopia.</span></div>
+    <p class="footer-n">Figures compiled and rounded from Ethiopia's Ministry of Trade &amp; Regional Integration, the National Bank of Ethiopia, UN Comtrade / OEC, the World Bank, and recent trade-press reporting, centred on FY2024/25. They show the real shape of Ethiopia's trade, not a substitute for an official release.</p>
+    <p class="footer-n">Prototype v3 — next step: connect a live data feed (NBE bulletins, UN Comtrade API) to replace these compiled estimates with figures that update automatically.</p>
+    <p class="footer-m">July 2026</p>
+  </div>
+</footer>
+
+<button class="ai-fab" id="ai-fab" onclick="openAI()">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+  Ask Mizan AI
+</button>
+
+<div class="ai-panel" id="ai-panel">
+  <div class="ai-ph">
+    <div><div class="ai-pt">Mizan AI</div><div class="ai-ps">Ethiopia Trade Analyst · Powered by Claude</div></div>
+    <button class="ai-cl" onclick="closeAI()">✕ Close</button>
+  </div>
+  <div id="ai-ks" class="ai-ks">
+    <p class="ai-kl"><strong>Connect an Anthropic API key</strong> to chat with a Claude-powered analyst that knows Ethiopia's trade data, trends, and economic context in depth.</p>
+    <input class="ai-ki" id="ai-k" type="password" placeholder="sk-ant-api03-..." autocomplete="off"/>
+    <button class="ai-kb" onclick="doKey()">Connect →</button>
+    <p class="ai-kn">Your key is held in memory only for this browser session — never saved to disk or sent anywhere except Anthropic's API. Get a key at console.anthropic.com.</p>
+  </div>
+  <div id="ai-chat" style="display:none;flex-direction:column;overflow:hidden;flex:1;">
+    <div class="ai-msgs" id="ai-msgs"></div>
+    <div class="ai-ir">
+      <textarea class="ai-in" id="ai-in" rows="2" placeholder="Ask about Ethiopia's trade…" onkeydown="aiKey(event)"></textarea>
+      <button class="ai-sb" id="ai-sb" onclick="aiSend()">Send</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+const YRS=['FY20/21','FY21/22','FY22/23','FY23/24','FY24/25'];
+const YS={'FY20/21':{e:3.0,i:14.6,g:null},'FY21/22':{e:3.3,i:15.4,g:10},'FY22/23':{e:3.5,i:16.2,g:6},'FY23/24':{e:3.8,i:17.1,g:9},'FY24/25':{e:7.9,i:19.0,g:108}};
+const EX=[
+  {id:'gold',n:'Gold',v:[.60,.70,.75,.90,3.50],u:['~8 tonnes','~10 tonnes','~12 tonnes','~14 tonnes','~37 tonnes'],
+   facts:['Gold overtook coffee as Ethiopia\'s #1 export for the first time in FY2024/25, as international gold prices hit a record $3,500/oz in April 2025.',
+     'Ethiopia exported 37 tonnes through the National Bank of Ethiopia in FY24/25 — up from just 4 tonnes the year before, partly reflecting improved formal-sector capture of what was previously informal trade.',
+     'Switzerland is officially Ethiopia\'s #1 export destination (21% share) because it is a global gold refining hub — the metal ultimately goes to jewellery, electronics, and central bank reserves worldwide.'],
+   dst:['Switzerland','UAE','China','South Africa']},
+  {id:'coffee',n:'Coffee',v:[.90,1.00,1.10,1.43,2.65],u:['~320Kt','~340Kt','~360Kt','~298Kt','~469Kt'],
+   facts:['Ethiopia is the birthplace of Arabica coffee. Sidamo, Yirgacheffe, and Harrar produce world-renowned specialty beans commanding significant price premiums.',
+     'Revenue nearly doubled in FY24/25, driven by record Arabica spot prices (peaking at $9.7/kg in February 2025) and the 2024 birr devaluation that improved export competitiveness.',
+     'The government targets $3B+ in coffee exports for FY25/26 with 8M+ bags forecast — though declining global prices in 2026 and EUDR compliance costs create uncertainty.'],
+   dst:['Germany','Saudi Arabia','USA','Japan','South Korea','Italy']},
+  {id:'flowers',n:'Cut flowers',v:[.25,.27,.28,.27,.30],u:['air-cargo','air-cargo','air-cargo','air-cargo','air-cargo'],
+   facts:['Almost entirely air-freighted — roses leave Addis Ababa on Ethiopian Airlines cargo and arrive in European flower markets within 24 hours of harvest.',
+     'Ethiopia is Africa\'s 3rd largest flower exporter after Kenya and South Africa. Most farms are in the highlands around Lake Ziway and Addis Ababa.',
+     'Share of total exports fell sharply in FY24/25 (7% → 4%) — not because flower revenue dropped, but because gold and coffee grew so dramatically.'],
+   dst:['Netherlands','United Kingdom','Germany','Belgium']},
+  {id:'oilseeds',n:'Oilseeds',v:[.40,.42,.43,.40,.28],u:['sesame leads','sesame leads','sesame leads','sesame leads','sesame leads'],
+   facts:['Sesame is the dominant crop, grown primarily in Tigray, Amhara, and Benishangul-Gumuz under smallholder dryland conditions with minimal irrigation.',
+     'Revenue has softened in recent years as international sesame prices fluctuated and competition from Sudan and Tanzania increased, squeezing Ethiopia\'s market share.',
+     'Niger seed, linseed, and sunflower seed round out the category. Almost all oilseeds are exported raw — value-added processing remains an untapped opportunity.'],
+   dst:['China','Israel','Turkey','India']},
+  {id:'pulses',n:'Pulses & legumes',v:[.15,.17,.18,.18,.19],u:['chickpeas, beans','chickpeas, beans','chickpeas, beans','chickpeas, beans','chickpeas, beans'],
+   facts:['Ethiopia is one of Africa\'s largest pulse producers — primarily chickpeas, lentils, and haricot beans grown by smallholder farmers in the highlands.',
+     'Pulses are a key domestic food security crop, so the government manages export volumes carefully to prevent shortages and price spikes at home.',
+     'India is the dominant buyer of Ethiopian pulses globally, absorbing the majority of chickpea and lentil exports, though the Middle East and Turkey are also significant.'],
+   dst:['India','UAE','Turkey','Egypt']},
+  {id:'elec',n:'Electricity',v:[.05,.06,.07,.08,.09],u:['hydropower','hydropower','hydropower','hydropower','hydropower'],
+   facts:['Ethiopia exports hydropower electricity to Sudan, Djibouti, and Kenya via cross-border interconnectors — currently small but growing as the grid expands.',
+     'The Grand Ethiopian Renaissance Dam (GERD) on the Blue Nile — Africa\'s largest at 6,450 MW — will dramatically expand Ethiopia\'s electricity export capacity once fully operational.',
+     'The government has set a target of $1B+ per year in electricity exports when GERD and planned East African interconnectors are all online.'],
+   dst:['Sudan','Djibouti','Kenya']}
+];
+const IM=[
+  {id:'mach',n:'Machinery & equipment',v:[2.92,3.08,3.24,3.41,3.80],u:['industrial & construction capital goods','industrial & construction capital goods','industrial & construction capital goods','industrial & construction capital goods','industrial & construction capital goods'],
+   facts:['Machinery is the single largest import category, reflecting Ethiopia\'s ongoing infrastructure build-out: roads, railways, power plants, and industrial parks.',
+     'China dominates supply, especially for heavy construction equipment. Computer imports grew 109% and electrical machinery 1,982% in FY23/24 alone.',
+     'Ethiopia\'s industrial parks — in Hawassa, Dire Dawa, Bole Lemi, and Jimma — are major machinery demand drivers as foreign manufacturers invest in export-oriented production.'],
+   org:['China','Germany','India','Italy','South Korea']},
+  {id:'fuel',n:'Fuel & energy',v:[2.63,2.77,2.92,3.07,3.42],u:['refined petroleum','refined petroleum','refined petroleum','refined petroleum','refined petroleum'],
+   facts:['Ethiopia has no domestic oil refining capacity — every litre of petrol, diesel, and aviation fuel is imported, mostly from the Gulf, transiting through Djibouti.',
+     'Fuel tankers make up a significant share of truck traffic on the Addis–Djibouti corridor, making this single route the lifeline of Ethiopia\'s transport economy.',
+     'Expanding hydropower is partly a strategy to reduce petroleum dependency — but transport, agriculture, and manufacturing still rely almost entirely on imported fuel.'],
+   org:['Saudi Arabia','UAE','Kuwait','Djibouti (trans-ship)']},
+  {id:'veh',n:'Vehicles & transport',v:[1.31,1.39,1.46,1.53,1.71],u:['cars, trucks, aircraft','cars, trucks, aircraft','cars, trucks, aircraft','cars, trucks, aircraft','cars, trucks, aircraft'],
+   facts:['Vehicles include not just cars and trucks but aircraft components — Ethiopian Airlines, Africa\'s largest carrier, is a major buyer of turbo-jet parts and airframes.',
+     'Aircraft and spacecraft part imports grew 230% in FY23/24 as Ethiopian Airlines expanded its fleet with new Boeing and Airbus orders.',
+     'Electric vehicle imports are beginning to appear in trade data as Addis Ababa expands EV charging infrastructure and the government signals policy support.'],
+   org:['China','Japan','Germany','South Korea','USA']},
+  {id:'cer',n:'Cereals & food',v:[1.17,1.23,1.30,1.36,1.52],u:['wheat the largest item','wheat the largest item','wheat the largest item','wheat the largest item','wheat the largest item'],
+   facts:['Wheat is the dominant cereal import — Ethiopia faces a structural deficit as population growth consistently outpaces domestic production, especially in drought years.',
+     'Russia\'s 2022 invasion of Ukraine disrupted global wheat supply and caused a major price spike, compounding Ethiopia\'s already-strained foreign exchange reserves.',
+     'The government runs a large subsidised wheat distribution programme, making grain imports both an economic and a political priority with significant budget implications.'],
+   org:['USA','Ukraine','Russia','Australia','Romania']},
+  {id:'fert',n:'Fertiliser & agri-inputs',v:[1.02,1.08,1.13,1.19,1.33],u:['DAP & urea dominant','DAP & urea dominant','DAP & urea dominant','DAP & urea dominant','DAP & urea dominant'],
+   facts:['DAP (diammonium phosphate) and urea are the dominant inputs — both critical to Ethiopia\'s wheat and maize yields, meaning fertiliser imports directly affect food security.',
+     'The government subsidises fertiliser for smallholder farmers via the Agricultural Transformation Institute, making this one of the most politically sensitive import categories.',
+     'Ethiopia has explored domestic fertiliser production — including a proposed factory in Dire Dawa — but nothing has yet reached commercial scale.'],
+   org:['Egypt','China','UAE','Norway','Morocco']},
+  {id:'phar',n:'Pharmaceuticals',v:[.88,.92,.97,1.02,1.14],u:['medicines & consumables','medicines & consumables','medicines & consumables','medicines & consumables','medicines & consumables'],
+   facts:['India is the largest pharmaceutical supplier to Ethiopia, providing affordable generic medicines for both the public health system and the commercial sector.',
+     'Ethiopia is expanding domestic pharmaceutical manufacturing — the Kilinto Industrial Park near Addis Ababa now hosts several manufacturers producing generic medicines.',
+     'Global donors (PEPFAR, Global Fund) account for a significant share of pharmaceutical procurement alongside commercial channels, particularly for HIV and malaria drugs.'],
+   org:['India','Germany','Belgium','UK','USA']}
+];
+const PAR_EX=[{n:'Switzerland',pct:21,s:'Gold refining hub — not an end market'},{n:'Somalia',pct:11,s:''},{n:'China',pct:8,s:''},{n:'Sudan',pct:8,s:''},{n:'Saudi Arabia',pct:7,s:''}];
+const PAR_IM=[{n:'China',pct:18,s:'Electronics, machinery, construction'},{n:'Saudi Arabia',pct:13,s:''},{n:'United States',pct:9,s:''},{n:'India',pct:7,s:''},{n:'UAE',pct:6,s:''}];
+
+// ── STATE ──────────────────────────────────────────────────────
+let AY='FY24/25', openE=null, openI=null;
+
+// ── HELPERS ────────────────────────────────────────────────────
+const f=v=>'$'+v.toFixed(2)+'B';
+const pct=(v,t)=>(v/t*100).toFixed(1)+'%';
+
+function spark(vals, ac){
+  const W=200,H=50,p=6;
+  const mn=Math.min(...vals),mx=Math.max(...vals),rng=mx-mn||1;
+  const pts=vals.map((v,i)=>{
+    const x=p+(i/(vals.length-1))*(W-p*2);
+    const y=H-p-((v-mn)/rng)*(H-p*2);
+    return x+','+y;
+  });
+  const ps=pts.join(' ');
+  const [fx,fy]=pts[0].split(',');
+  const [lx,ly]=pts[pts.length-1].split(',');
+  const labels=YRS.map((y,i)=>{
+    const x=p+(i/(vals.length-1))*(W-p*2);
+    return '<text x="'+x+'" y="'+H+'" text-anchor="middle" fill="#8E7B68" font-family="IBM Plex Mono,monospace" font-size="7">'+y.replace('FY','')+'</text>';
+  }).join('');
+  return '<svg viewBox="0 0 '+W+' '+(H+2)+'" style="width:100%;height:52px;display:block;"><polyline fill="none" stroke="'+ac+'" stroke-width="2" points="'+ps+'"/><circle cx="'+fx+'" cy="'+fy+'" r="3" fill="#1C1310" stroke="'+ac+'" stroke-width="1.5"/><circle cx="'+lx+'" cy="'+ly+'" r="4" fill="#1C1310" stroke="'+ac+'" stroke-width="2"/>'+labels+'</svg>';
+}
+
+function dd(item, sec){
+  const ac=sec==='e'?'#D6A84F':'#C1583E';
+  const lbl=sec==='e'?'Top destinations':'Main origins';
+  const lst=sec==='e'?item.dst:item.org;
+  return '<div class="dd"><div class="dd-grid"><div class="dd-sp"><div class="dd-spt">5-year trend</div>'+spark(item.v,ac)+'</div><div class="dd-fs">'+item.facts.map(f=>'<div class="dd-f">'+f+'</div>').join('')+'<div><div class="dd-tl">'+lbl+'</div><div class="dd-tgs">'+lst.map(t=>'<span class="dd-tg">'+t+'</span>').join('')+'</div></div></div></div></div>';
+}
+
+// ── YEAR BUTTONS ───────────────────────────────────────────────
+function ybtns(id){
+  document.getElementById(id).innerHTML='<span class="yr-lbl">Fiscal year:</span>'+YRS.map(y=>'<button class="yr-btn'+(y==='FY24/25'?' star':'')+(AY===y?' act':'')+'" onclick="setY(\''+y+'\')" >'+y+'</button>').join('');
+}
+
+// ── BARS ───────────────────────────────────────────────────────
+function bars(eid, items, sec, openId){
+  const yi=YRS.indexOf(AY);
+  const vals=items.map(it=>it.v[yi]);
+  const tot=vals.reduce((a,b)=>a+b,0);
+  const mx=Math.max(...vals);
+  const ac=sec==='e'?'#D6A84F':'#C1583E';
+  document.getElementById(eid).innerHTML=items.map((it,i)=>{
+    const v=it.v[yi], bw=(v/mx*100).toFixed(1), isO=openId===it.id;
+    return '<div class="br'+(isO?' open':'')+'" onclick="toggleR(\''+it.id+'\',\''+sec+'\')"><div class="br-h"><div class="br-rk">'+(i+1).toString().padStart(2,'0')+'</div><div class="br-m"><div class="br-top"><span class="br-nm">'+it.n+'</span><span class="br-vl">'+f(v)+'</span></div><div class="br-tr"><div class="br-fl" data-t="'+bw+'" style="background:'+ac+'"></div></div><div class="br-bt"><span class="br-s">'+it.u[yi]+'</span><span class="br-sh">'+pct(v,tot)+' of '+( sec==='e'?'exports':'imports')+'</span></div></div><div class="br-ch">▾</div></div>'+dd(it,sec)+'</div>';
+  }).join('');
+  reqFills(eid);
+}
+
+function reqFills(eid){
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('#'+eid+' .br-fl[data-t]').forEach(f=>{
+      requestAnimationFrame(()=>{ f.style.width=f.getAttribute('data-t')+'%'; });
+    });
+  });
+}
+
+// ── SET YEAR ───────────────────────────────────────────────────
+function setY(y){
+  AY=y; openE=null; openI=null;
+  ybtns('exp-yrs'); ybtns('imp-yrs');
+  bars('exp-list',EX,'e',openE);
+  bars('imp-list',IM,'i',openI);
+  const s=YS[y];
+  document.getElementById('h-exp').textContent='$'+s.e.toFixed(1)+'B';
+  document.getElementById('h-imp').textContent='$'+s.i.toFixed(1)+'B';
+  document.getElementById('h-gap').textContent='$'+(s.i-s.e).toFixed(1)+'B';
+  document.getElementById('h-exp-l').textContent='Exports, '+y;
+  document.getElementById('h-imp-l').textContent='Imports, '+y;
+  document.getElementById('h-gr').textContent=s.g!==null?'+'+s.g+'%':'–';
+  ledger(y);
+}
+
+// ── TOGGLE ROW ─────────────────────────────────────────────────
+function toggleR(id, sec){
+  if(sec==='e'){ openE=openE===id?null:id; bars('exp-list',EX,'e',openE); }
+  else { openI=openI===id?null:id; bars('imp-list',IM,'i',openI); }
+}
+
+// ── LEDGER ─────────────────────────────────────────────────────
+function ledger(ay){
+  document.getElementById('ldg-body').innerHTML=YRS.map(y=>{
+    const s=YS[y], gap=s.i-s.e, a=y===ay;
+    return '<tr class="'+(a?'arow':'')+'"><td>'+y+(y==='FY24/25'?' *':'')+'</td><td>$'+s.e.toFixed(1)+'B</td><td>$'+s.i.toFixed(1)+'B</td><td class="gap">−$'+gap.toFixed(1)+'B</td></tr>';
+  }).join('');
+}
+
+// ── PARTNER BARS ───────────────────────────────────────────────
+function partnerBars(eid, data, ac){
+  document.getElementById(eid).innerHTML=data.map((d,i)=>'<div class="br" style="cursor:default"><div class="br-h"><div class="br-rk">'+(i+1).toString().padStart(2,'0')+'</div><div class="br-m"><div class="br-top"><span class="br-nm">'+d.n+'</span><span class="br-vl">'+d.pct+'%</span></div><div class="br-tr"><div class="br-fl" data-t="'+(d.pct/21*88).toFixed(0)+'" style="background:'+ac+'"></div></div>'+(d.s?'<div class="br-bt"><span class="br-s">'+d.s+'</span></div>':'')+'</div></div></div>').join('');
+}
+
+// ── PARTNER FILL OBSERVER ──────────────────────────────────────
+function obsPartners(){
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.br-fl[data-t]').forEach(f=>f.style.width=f.getAttribute('data-t')+'%');
+    return;
+  }
+  const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.br-fl[data-t]').forEach(f=>{f.style.width=f.getAttribute('data-t')+'%';});ob.unobserve(e.target);}});},{threshold:.1});
+  ['par-exp','par-imp'].forEach(id=>{ const el=document.getElementById(id); if(el) ob.observe(el); });
+}
+
+// ── SCROLL REVEAL ──────────────────────────────────────────────
+function initReveal(){
+  if(!('IntersectionObserver' in window)) return;
+  const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ob.unobserve(e.target);}});},{threshold:.07});
+  document.querySelectorAll('.rev').forEach(el=>ob.observe(el));
+}
+
+// ── AI CHAT ────────────────────────────────────────────────────
+let aKey='', aHist=[], aBusy=false;
+function openAI(){ document.getElementById('ai-panel').classList.add('open'); }
+function closeAI(){ document.getElementById('ai-panel').classList.remove('open'); }
+function doKey(){
+  const k=document.getElementById('ai-k').value.trim();
+  if(!k.startsWith('sk-ant-')){alert('That doesn\'t look like an Anthropic API key (should start with sk-ant-).');return;}
+  aKey=k;
+  document.getElementById('ai-ks').style.display='none';
+  const c=document.getElementById('ai-chat'); c.style.display='flex'; c.style.flexDirection='column';
+  aMsg('sys','Ready. Ask anything about Ethiopia\'s trade — exports, imports, partners, the Djibouti corridor, commodity trends, or economic context.');
+}
+function aMsg(role, text){
+  const el=document.getElementById('ai-msgs');
+  const d=document.createElement('div'); d.className='ai-msg '+role; d.textContent=text;
+  el.appendChild(d); el.scrollTop=el.scrollHeight; return d;
+}
+function aiKey(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiSend();} }
+async function aiSend(){
+  if(aBusy) return;
+  const inp=document.getElementById('ai-in'), txt=inp.value.trim();
+  if(!txt) return; inp.value='';
+  aMsg('user',txt); aHist.push({role:'user',content:txt});
+  aBusy=true; document.getElementById('ai-sb').disabled=true;
+  const t=aMsg('typing','Thinking…');
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':aKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,
+        system:`You are Mizan AI, an expert trade analyst for Ethiopia. Key data you know:
+EXPORTS FY24/25: Gold $3.5B (44%, overtook coffee for first time), Coffee $2.65B (34%), Flowers $0.30B, Oilseeds $0.28B, Pulses $0.19B, Electricity $0.09B. Total: $7.9B (+108% YoY — historic record).
+EXPORTS FY23/24: Coffee $1.43B, Gold $0.90B, Total $3.8B.
+IMPORTS FY24/25: Machinery $3.8B, Fuel $3.4B, Vehicles $1.7B, Cereals $1.5B, Fertiliser $1.3B, Pharma $1.1B. Total: ~$19B. Trade deficit: ~$11.1B.
+CORRIDOR: Landlocked since 1993. 95%+ of trade through Port of Djibouti. 752km electrified railway Addis-Djibouti ($4B, opened 2018). Modjo Dry Port (73km from Addis) handles 78% of imports.
+PARTNERS: Exports to Switzerland 21% (gold refining), Somalia 11%, China 8%, Sudan 8%, Saudi Arabia 7%. Imports from China 18%, Saudi Arabia 13%, USA 9%, India 7%, UAE 6%.
+CONTEXT: Birr devalued 2024 (market-based exchange rate reform). GERD (6,450MW) will expand electricity exports. Ethiopian Airlines is Africa's largest airline. Green Legacy Initiative planted billions of coffee seedlings. Arabica prices hit record $9.7/kg Feb 2025. Gold hit record $3,500/oz Apr 2025.
+Answer concisely (3-5 sentences). Be specific with numbers. You may offer professional opinions on trends and risks.`,
+        messages:aHist})});
+    const d=await r.json(); t.remove();
+    if(d.content&&d.content[0]){
+      const rep=d.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+      aMsg('ai',rep); aHist.push({role:'assistant',content:rep});
+    } else if(d.error){ aMsg('sys','API error: '+d.error.message); aHist.pop(); }
+  } catch(err){ t.remove(); aMsg('sys','Network error — check your API key and try again.'); aHist.pop(); }
+  aBusy=false; document.getElementById('ai-sb').disabled=false;
+  document.getElementById('ai-in').focus();
+}
+
+// ── TAX CALCULATOR ─────────────────────────────────────────────
+const CATS={
+  machinery:     {n:'Machinery & industrial equipment', duty:0,  excise:0,  vat:15, surtax:0,  wht:3,  note:'Capital goods rate — most industrial machinery qualifies for 0% customs duty under Ethiopia\'s investment framework.'},
+  commercial_veh:{n:'Commercial vehicles & trucks',     duty:5,  excise:0,  vat:15, surtax:0,  wht:3,  note:'Trucks and commercial transport vehicles attract a low 5% customs duty with no excise or surtax.'},
+  passenger_car: {n:'Passenger vehicles (private)',     duty:35, excise:30, vat:15, surtax:10, wht:3,  note:'One of Ethiopia\'s highest-taxed import categories. Private cars carry full customs duty (35%), excise (30%), VAT, surtax, and withholding tax — combined burden often exceeds 120% of CIF.'},
+  fuel:          {n:'Petroleum & fuel',                 duty:0,  excise:0,  vat:15, surtax:0,  wht:3,  note:'Strategic import — petroleum products are customs-duty and excise exempt, but standard 15% VAT and 3% WHT still apply.'},
+  cereals:       {n:'Cereals & basic foodstuffs',       duty:5,  excise:0,  vat:0,  surtax:0,  wht:3,  note:'Basic food items are VAT-exempt under Ethiopian law. Some imported grains may receive additional duty waivers by government directive during food security situations.'},
+  fertiliser:    {n:'Fertiliser & agricultural inputs', duty:0,  excise:0,  vat:0,  surtax:0,  wht:0,  note:'Fully exempt from all import taxes — a strategic exemption supporting food security. No customs duty, no VAT, no withholding tax.'},
+  pharma:        {n:'Pharmaceuticals & medicines',      duty:0,  excise:0,  vat:0,  surtax:0,  wht:0,  note:'Fully exempt from all import taxes — a humanitarian and public health exemption covering most medicines and medical consumables.'},
+  electronics:   {n:'Electronics & computers',          duty:10, excise:0,  vat:15, surtax:0,  wht:3,  note:'Standard rate for most electronics. Mobile phones and accessories are typically in this range, though precise rates depend on HS code classification.'},
+  textiles:      {n:'Clothing & textiles',              duty:35, excise:10, vat:15, surtax:10, wht:3,  note:'High rate designed to protect Ethiopia\'s growing domestic textile and garment industry (Hawassa, Bole Lemi industrial parks).'},
+  steel:         {n:'Steel & iron products',            duty:10, excise:0,  vat:15, surtax:0,  wht:3,  note:'Intermediate rate for construction and manufacturing inputs. Flat steel and rebar commonly imported for infrastructure projects.'},
+  plastics:      {n:'Plastics & plastic products',      duty:15, excise:0,  vat:15, surtax:0,  wht:3,  note:'Standard intermediate-goods rate. Packaging and raw polymer imports are common in this category.'},
+  alcohol:       {n:'Alcoholic beverages',              duty:35, excise:50, vat:15, surtax:10, wht:3,  note:'High combined rate — excise duty on alcohol is among the steepest applied to any import category in Ethiopia. Total burden typically exceeds 130% of CIF.'},
+  tobacco:       {n:'Tobacco products',                 duty:35, excise:75, vat:15, surtax:10, wht:3,  note:'Highest excise duty of any category — 75% excise on top of 35% customs duty, VAT, surtax, and WHT. Total burden often exceeds 175% of CIF.'},
+  cosmetics:     {n:'Perfumes & cosmetics',             duty:35, excise:30, vat:15, surtax:10, wht:3,  note:'Treated as luxury consumer goods — full duty, excise, VAT, surtax, and withholding tax all apply.'},
+  raw_materials: {n:'Raw materials (general)',          duty:5,  excise:0,  vat:15, surtax:0,  wht:3,  note:'General rate for unprocessed raw materials. Some industrial inputs may qualify for duty remission under the investment incentives regime.'}
+};
+
+const TC={duty:'#D6A84F',excise:'#B87A28',vat:'#5C8573',surtax:'#C1583E',wht:'#8E7B68',cif:'#36261D'};
+
+function calcTax(){
+  const catId=document.getElementById('cat-sel').value;
+  const cif=parseFloat(document.getElementById('cif-inp').value)||0;
+  const xr=parseFloat(document.getElementById('rate-inp').value)||115;
+  const noteEl=document.getElementById('cat-note');
+  const rowsEl=document.getElementById('calc-rows');
+  const bwEl=document.getElementById('calc-bar-wrap');
+
+  if(!catId){noteEl.textContent='Select a category to see applicable rates and notes.';return;}
+  const cat=CATS[catId]; noteEl.textContent=cat.note;
+  if(cif<=0){rowsEl.innerHTML='<div style="padding:20px 18px;font-family:var(--fm);font-size:12px;color:var(--fnt);">Enter a CIF value to calculate taxes.</div>';bwEl.style.display='none';return;}
+
+  // Ethiopian calculation cascade
+  const duty    = cif*(cat.duty/100);
+  const exBase  = cif+duty;
+  const excise  = exBase*(cat.excise/100);
+  const vatBase = cif+duty+excise;
+  const vat     = vatBase*(cat.vat/100);
+  const surtax  = cif*(cat.surtax/100);
+  const wht     = cif*(cat.wht/100);
+  const totalTax= duty+excise+vat+surtax+wht;
+  const landed  = cif+totalTax;
+  const effRate = (totalTax/cif*100);
+
+  const U=v=>'$'+(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const E=v=>((v||0)*xr).toLocaleString('en-ET',{maximumFractionDigits:0})+' ETB';
+
+  function row(label, sub, val, isExempt, color){
+    const vc = isExempt?'<span class="crv ex">Exempt — 0.00</span>':'<span class="crv">'+U(val)+'</span>';
+    const et = isExempt?'—':E(val);
+    return `<div class="cr"><div><div class="crl">${label}</div><div class="crs">${sub}</div></div><div class="cr-r">${vc}<div class="crs">${et}</div></div></div>`;
+  }
+
+  rowsEl.innerHTML=
+    `<div class="cr"><div><div class="crl" style="color:var(--ink);font-weight:600;">CIF value</div><div class="crs">Declared Cost + Insurance + Freight — the tax base</div></div><div class="cr-r"><span class="crv" style="color:var(--ink);font-weight:600;">${U(cif)}</span><div class="crs">${E(cif)}</div></div></div>`+
+    row('Customs duty', 'Rate: '+cat.duty+'%  ×  CIF', duty, cat.duty===0)+
+    row('Excise tax', 'Rate: '+cat.excise+'%  ×  (CIF + customs duty)', excise, cat.excise===0)+
+    row('VAT', '15%  ×  (CIF + duty + excise)', vat, cat.vat===0)+
+    row('Surtax', '10%  ×  CIF  ·  luxury & consumer goods', surtax, cat.surtax===0)+
+    row('Withholding tax (WHT)', '3%  ×  CIF  ·  advance income tax on importer', wht, cat.wht===0)+
+    `<div class="cr" style="background:rgba(193,88,62,.08);border-color:rgba(193,88,62,.2);">
+       <div><div class="crl" style="color:var(--ru);font-weight:600;">Total tax burden</div><div class="crs">Effective rate: ${effRate.toFixed(1)}% of CIF</div></div>
+       <div class="cr-r"><span class="crv neg" style="font-size:16px;font-weight:600;">${U(totalTax)}</span><div class="crs">${E(totalTax)}</div></div>
+     </div>`+
+    `<div class="cr total"><div class="crl">Total landed cost (CIF + all taxes)</div><div class="cr-r"><div class="crv">${U(landed)}</div><div class="crs">${E(landed)}</div></div></div>`;
+
+  // bar chart
+  const segs=[{l:'CIF',v:cif,c:TC.cif},{l:'Duty '+cat.duty+'%',v:duty,c:TC.duty},{l:'Excise '+cat.excise+'%',v:excise,c:TC.excise},{l:'VAT '+cat.vat+'%',v:vat,c:TC.vat},{l:'Surtax '+cat.surtax+'%',v:surtax,c:TC.surtax},{l:'WHT '+cat.wht+'%',v:wht,c:TC.wht}].filter(s=>s.v>0);
+  const tot=segs.reduce((a,s)=>a+s.v,0);
+  document.getElementById('calc-bar').innerHTML=segs.map(s=>`<div class="calc-bar-seg" style="width:${(s.v/tot*100).toFixed(1)}%;background:${s.c}"></div>`).join('');
+  document.getElementById('calc-bar-leg').innerHTML=segs.map(s=>`<div class="calc-bar-li"><div class="calc-bar-dot" style="background:${s.c}"></div>${s.l}</div>`).join('');
+  bwEl.style.display='block';
+}
+
+// ── INIT ───────────────────────────────────────────────────────
+(function(){
+  ybtns('exp-yrs'); ybtns('imp-yrs');
+  bars('exp-list',EX,'e',openE);
+  bars('imp-list',IM,'i',openI);
+  ledger('FY24/25');
+  partnerBars('par-exp',PAR_EX,'#D6A84F');
+  partnerBars('par-imp',PAR_IM,'#5C8573');
+  obsPartners();
+  initReveal();
+})();
+</script>
+</body>
+</html>
